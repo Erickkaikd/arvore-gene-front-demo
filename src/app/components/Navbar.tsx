@@ -7,6 +7,17 @@ import { BrandLogo } from './BrandLogo'
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
+  const handleSectionNavigation = (sectionId: string, closeMenu = false) => {
+    const target = document.getElementById(sectionId)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+
+    if (closeMenu) {
+      setIsOpen(false)
+    }
+  }
+
   return (
     <nav className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-sm z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -20,18 +31,18 @@ export function Navbar() {
           </Link>
 
           <div className="hidden md:flex items-center gap-8">
-            <a href="#sobre" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
+            <button type="button" onClick={() => handleSectionNavigation('sobre')} className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
               Sobre
-            </a>
-            <a href="#impacto" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
+            </button>
+            <button type="button" onClick={() => handleSectionNavigation('impacto')} className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
               Impacto
-            </a>
-            <a href="#como-funciona" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
+            </button>
+            <button type="button" onClick={() => handleSectionNavigation('como-funciona')} className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
               Como Funciona
-            </a>
-            <a href="#acoes" className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
+            </button>
+            <button type="button" onClick={() => handleSectionNavigation('acoes')} className="text-gray-700 hover:text-emerald-600 transition-colors font-medium">
               Ações
-            </a>
+            </button>
             <Link to="/acesso" className="flex items-center gap-2 text-gray-700 hover:text-emerald-600 transition-colors font-medium">
               <LogIn className="w-4 h-4" />
               Entrar
@@ -56,18 +67,34 @@ export function Navbar() {
             className="md:hidden border-t border-gray-100 bg-white"
           >
             <div className="px-4 py-6 space-y-4">
-              <a href="#sobre" className="block text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2" onClick={() => setIsOpen(false)}>
+              <button
+                type="button"
+                className="block w-full text-left text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2"
+                onClick={() => handleSectionNavigation('sobre', true)}
+              >
                 Sobre
-              </a>
-              <a href="#impacto" className="block text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2" onClick={() => setIsOpen(false)}>
+              </button>
+              <button
+                type="button"
+                className="block w-full text-left text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2"
+                onClick={() => handleSectionNavigation('impacto', true)}
+              >
                 Impacto
-              </a>
-              <a href="#como-funciona" className="block text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2" onClick={() => setIsOpen(false)}>
+              </button>
+              <button
+                type="button"
+                className="block w-full text-left text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2"
+                onClick={() => handleSectionNavigation('como-funciona', true)}
+              >
                 Como Funciona
-              </a>
-              <a href="#acoes" className="block text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2" onClick={() => setIsOpen(false)}>
+              </button>
+              <button
+                type="button"
+                className="block w-full text-left text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2"
+                onClick={() => handleSectionNavigation('acoes', true)}
+              >
                 Ações
-              </a>
+              </button>
               <Link to="/acesso" className="flex items-center gap-2 text-gray-700 hover:text-emerald-600 transition-colors font-medium py-2" onClick={() => setIsOpen(false)}>
                 <LogIn className="w-4 h-4" />
                 Entrar
@@ -82,4 +109,3 @@ export function Navbar() {
     </nav>
   )
 }
-

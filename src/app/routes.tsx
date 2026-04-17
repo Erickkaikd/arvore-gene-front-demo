@@ -30,6 +30,7 @@ export const router = createHashRouter([
       { path: 'login', element: <Login /> },
       { path: 'admin/login', element: <AdminLogin /> },
       { path: 'acesso', element: <GenericAccess /> },
+      { path: '*', element: <LandingPage /> },
     ],
   },
   {

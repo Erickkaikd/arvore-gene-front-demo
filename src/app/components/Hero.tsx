@@ -3,6 +3,13 @@ import { ArrowRight, Sprout } from 'lucide-react'
 import { Link } from 'react-router'
 
 export function Hero() {
+  const handleSeeActions = () => {
+    const actionsSection = document.getElementById('acoes')
+    if (actionsSection) {
+      actionsSection.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50">
       <div className="absolute inset-0 opacity-10">
@@ -57,6 +64,7 @@ export function Hero() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                onClick={handleSeeActions}
                 className="bg-white border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-4 rounded-xl font-semibold transition-all"
               >
                 Ver ações realizadas
@@ -113,4 +121,3 @@ export function Hero() {
     </div>
   )
 }
-

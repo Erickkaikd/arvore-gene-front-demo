@@ -1,6 +1,14 @@
+import { Link } from 'react-router'
 import { Sprout, Mail, Phone, MapPin, Facebook, Instagram, Youtube, Linkedin } from 'lucide-react'
 
 export function Footer() {
+  const handleSectionNavigation = (sectionId: string) => {
+    const target = document.getElementById(sectionId)
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
+
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -29,20 +37,40 @@ export function Footer() {
           <div>
             <h3 className="text-white font-semibold text-lg mb-4">Navegação</h3>
             <ul className="space-y-3">
-              <li><a href="#sobre" className="hover:text-emerald-400 transition-colors">Sobre o Projeto</a></li>
-              <li><a href="#impacto" className="hover:text-emerald-400 transition-colors">Nosso Impacto</a></li>
-              <li><a href="#como-funciona" className="hover:text-emerald-400 transition-colors">Como Funciona</a></li>
-              <li><a href="#acoes" className="hover:text-emerald-400 transition-colors">Ações Realizadas</a></li>
+              <li>
+                <button type="button" onClick={() => handleSectionNavigation('sobre')} className="hover:text-emerald-400 transition-colors">
+                  Sobre o Projeto
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => handleSectionNavigation('impacto')} className="hover:text-emerald-400 transition-colors">
+                  Nosso Impacto
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => handleSectionNavigation('como-funciona')} className="hover:text-emerald-400 transition-colors">
+                  Como Funciona
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => handleSectionNavigation('acoes')} className="hover:text-emerald-400 transition-colors">
+                  Ações Realizadas
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-white font-semibold text-lg mb-4">Ações</h3>
             <ul className="space-y-3">
-              <li><a href="#" className="hover:text-emerald-400 transition-colors">Solicitar Mudas</a></li>
-              <li><a href="#" className="hover:text-emerald-400 transition-colors">Área do Solicitante</a></li>
-              <li><a href="#" className="hover:text-emerald-400 transition-colors">Publicar Minha Ação</a></li>
-              <li><a href="#" className="hover:text-emerald-400 transition-colors">Perguntas Frequentes</a></li>
+              <li><Link to="/solicitar" className="hover:text-emerald-400 transition-colors">Solicitar Mudas</Link></li>
+              <li><Link to="/acesso" className="hover:text-emerald-400 transition-colors">Área do Solicitante</Link></li>
+              <li><Link to="/login" className="hover:text-emerald-400 transition-colors">Publicar Minha Ação</Link></li>
+              <li>
+                <button type="button" onClick={() => handleSectionNavigation('sobre')} className="hover:text-emerald-400 transition-colors">
+                  Perguntas Frequentes
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -87,4 +115,3 @@ export function Footer() {
     </footer>
   )
 }
-
